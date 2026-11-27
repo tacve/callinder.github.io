@@ -9,14 +9,16 @@ const SHIFTS = [
   { label: "비번", cls: "off" },
   { label: "휴무", cls: "rest" }
 ];
-
-const BASE_DATE = new Date(2026, 9, 26);
-let currentDate = new Date(2026, 9, 1);
+//let 이 변수
+//const 바뀌지않는 변수
+const BASE_DATE = new Date(2026, 10, 27);
+let currentDate = new Date(2026, 9, 1); 
 let editingId = null;
 
 const dateKey = (year, month, day) =>
   `${year}-${pad(month + 1)}-${pad(day)}`;
-
+//function 이 함수고 getShift에서 연달일을 계산해서 SHIFTS 배열에서 해당하는 값을 반환
+//파이썬이랑 비슷한 형태인건가?
 function getShift(year, month, day) {
   const target = new Date(year, month, day);
   const diff = Math.round((target - BASE_DATE) / 86400000);
