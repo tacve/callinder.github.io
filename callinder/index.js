@@ -11,8 +11,11 @@ const SHIFTS = [
 ];
 //let 이 변수
 //const 바뀌지않는 변수
-const BASE_DATE = new Date(2026, 10, 27);
-let currentDate = new Date(2026, 9, 1); 
+const BASE_DATE = new Date(2026, 10, 27);   // 그대로 둠 (고정)
+
+const now = new Date();
+let currentDate = new Date(now.getFullYear(), now.getMonth(), 1);  // 이번 달 1일
+
 let editingId = null;
 
 const dateKey = (year, month, day) =>
@@ -168,6 +171,8 @@ function openDialog(date, event = null) {
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
 }
+
+//today를 달력에
 
 document.querySelector(".date-board").addEventListener("click", event => {
   const eventElement = event.target.closest("[data-event-id]");
